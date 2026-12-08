@@ -6,720 +6,571 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VSTEP B1" />
-  <meta name="theme-color" content="#2563eb" />
   <title>VSTEP B1 Master – Lộ Trình Sau Tết</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-2: #eef2f9;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-soft: #dbeafe;
-      --primary-text: #1d4ed8;
-      --success: #10b981;
-      --success-soft: #d1fae5;
-      --success-text: #047857;
-      --warning: #f59e0b;
-      --warning-soft: #fef3c7;
-      --warning-text: #b45309;
-      --danger: #ef4444;
-      --danger-soft: #fee2e2;
-      --danger-text: #b91c1c;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
-      --radius-sm: 10px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f4f6fb; --surface: #ffffff; --surface-2: #eef2f9;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --primary: #2563eb; --primary-soft: #dbeafe; --primary-text: #1d4ed8;
+      --success: #10b981; --success-soft: #d1fae5; --success-text: #047857;
+      --warning: #f59e0b; --warning-soft: #fef3c7; --warning-text: #b45309;
+      --danger: #ef4444; --danger-soft: #fee2e2; --danger-text: #b91c1c;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
-
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1e293b;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #26334d;
-      --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --primary-text: #93c5fd;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.18);
-      --success-text: #6ee7b7;
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.18);
-      --warning-text: #fcd34d;
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.18);
-      --danger-text: #fca5a5;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --bg: #0b1120; --surface: #1e293b; --surface-2: #0f172a;
+      --text: #f1f5f9; --muted: #94a3b8; --border: #334155;
+      --primary: #3b82f6; --primary-soft: #1e3a8a; --primary-text: #93c5fd;
+      --success: #10b981; --success-soft: #064e3b; --success-text: #6ee7b7;
+      --warning: #f59e0b; --warning-soft: #78350f; --warning-text: #fcd34d;
+      --danger: #ef4444; --danger-soft: #7f1d1d; --danger-text: #fca5a5;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      font-size: 15px;
-      overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+      padding-top: calc(var(--safe-top) + 56px);
+      padding-bottom: calc(var(--safe-bottom) + 76px);
     }
-
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background-color: var(--bg);
-      position: relative;
-      padding-bottom: calc(82px + var(--safe-bottom));
+    .app-wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px; }
+    .topbar {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: calc(var(--safe-top) + 8px) 16px 10px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
-    /* Header */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: calc(12px + var(--safe-top)) 16px 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      backdrop-filter: blur(12px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
-    }
-
-    .brand-title h1 {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .brand-title span {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: block;
-    }
-
+    .topbar h1 { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .topbar span { font-size: 11.5px; color: var(--muted); display: block; }
     .icon-btn {
-      min-width: 42px;
-      min-height: 42px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.1s ease, background-color 0.2s ease;
+      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
-    .icon-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Reminder Banner */
-    .alert-banner {
-      margin: 12px 16px 0 16px;
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 13.5px;
-      box-shadow: var(--shadow);
-    }
-
-    .alert-banner.warning {
-      background-color: var(--warning-soft);
-      color: var(--warning-text);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-    }
-
-    .alert-banner.danger {
-      background-color: var(--danger-soft);
-      color: var(--danger-text);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-
-    .alert-banner.success {
-      background-color: var(--success-soft);
-      color: var(--success-text);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    .alert-banner svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Main Content & Views */
-    .view {
-      display: none;
-      padding: 14px 16px;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn .18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
     .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 10px;
+    .alert-banner {
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+      display: flex; gap: 10px; align-items: flex-start; font-size: 13px;
     }
-
+    .alert-banner.warning { background: var(--warning-soft); color: var(--warning-text); border: 1px solid var(--warning); }
+    .alert-banner.danger { background: var(--danger-soft); color: var(--danger-text); border: 1px solid var(--danger); }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
     }
-
-    .badge-today { background: var(--primary-soft); color: var(--primary-text); }
     .badge-completed { background: var(--success-soft); color: var(--success-text); }
+    .badge-today { background: var(--primary-soft); color: var(--primary-text); }
     .badge-overdue { background: var(--danger-soft); color: var(--danger-text); }
-    .badge-upcoming { background: var(--surface-2); color: var(--text-muted); }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      width: 100%;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-success {
-      background-color: var(--success);
-      color: #ffffff;
-    }
-
-    .btn-outline {
-      background-color: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-warning-outline {
-      background-color: var(--warning-soft);
-      color: var(--warning-text);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    /* Checklist */
-    .checklist {
-      list-style: none;
-      margin: 12px 0;
-    }
-
+    .badge-upcoming { background: var(--surface-2); color: var(--muted); }
+    .progress-wrap { height: 9px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width .3s; }
+    .section-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin: 12px 0 8px; }
+    .checklist { list-style: none; }
     .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background-color: var(--surface-2);
-      margin-bottom: 8px;
-      cursor: pointer;
-      min-height: 48px;
-      transition: background-color 0.2s ease;
+      display: flex; gap: 10px; align-items: flex-start; padding: 11px;
+      border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px;
+      background: var(--surface-2); cursor: pointer;
     }
-
-    .check-item input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--success);
-      margin-top: 1px;
-      flex-shrink: 0;
-      cursor: pointer;
+    .check-item.done { opacity: .65; text-decoration: line-through; }
+    .check-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--success); flex-shrink: 0; }
+    .check-item strong { display: block; font-size: 13.5px; }
+    .check-item small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn {
+      width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px;
+      border: none; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-
-    .check-item.done .check-text {
-      text-decoration: line-through;
-      color: var(--text-muted);
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-warn { background: var(--warning-soft); color: var(--warning-text); border: 1px solid var(--warning); }
+    .lesson-body h3 { font-size: 15px; color: var(--primary-text); margin: 12px 0 6px; }
+    .lesson-body p, .lesson-body li { font-size: 13.5px; margin-bottom: 6px; }
+    .lesson-body ul, .lesson-body ol { padding-left: 18px; }
+    .tpl-box {
+      background: var(--surface-2); border-left: 4px solid var(--primary);
+      padding: 10px 12px; border-radius: 8px; font-size: 13px; margin: 8px 0;
     }
-
-    .check-text strong {
-      display: block;
-      font-size: 14px;
-    }
-
-    .check-text small {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    /* Lesson Content Styling */
-    .lesson-body {
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .lesson-body h3 {
-      font-size: 15px;
-      color: var(--primary-text);
-      margin: 14px 0 6px 0;
-      border-left: 3px solid var(--primary);
-      padding-left: 8px;
-    }
-
-    .lesson-body p {
-      margin-bottom: 8px;
-    }
-
-    .lesson-body ul {
-      padding-left: 18px;
-      margin-bottom: 10px;
-    }
-
-    .lesson-body li {
-      margin-bottom: 5px;
-    }
-
-    .template-box {
-      background-color: var(--surface-2);
-      border: 1px dashed var(--primary);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 8px 0;
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-
-    .vocab-pill-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 6px;
-      margin: 8px 0;
-    }
-
     .vocab-row {
-      background: var(--surface-2);
-      padding: 8px 12px;
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
+      display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px;
+      background: var(--surface-2); border-radius: 8px; margin-bottom: 5px; font-size: 13px;
     }
-
-    .vocab-row b {
-      color: var(--primary-text);
-    }
-
-    /* Filter Chips */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .filter-bar::-webkit-scrollbar {
-      display: none;
-    }
-
+    .vocab-row span { color: var(--muted); text-align: right; }
+    .filter-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .filter-bar::-webkit-scrollbar { display: none; }
     .chip {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      background-color: var(--surface);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      cursor: pointer;
-      min-height: 38px;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
     }
-
-    .chip.active {
-      background-color: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    /* Schedule List Items */
-    .phase-header {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--text-muted);
-      margin: 16px 0 8px 0;
-    }
-
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .phase-hdr { font-size: 13px; font-weight: 800; color: var(--primary-text); margin: 14px 0 8px; }
     .session-item {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left-width: 5px;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-left-width: 5px;
+      border-radius: 12px; padding: 12px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
     }
-
-    .session-item.status-completed { border-left-color: var(--success); }
-    .session-item.status-today { border-left-color: var(--primary); background-color: var(--primary-soft); }
-    .session-item.status-overdue { border-left-color: var(--danger); }
-    .session-item.status-upcoming { border-left-color: var(--border); }
-
-    .session-meta {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .session-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Flashcard */
-    .flashcard-container {
-      perspective: 1000px;
-      margin: 12px 0;
-    }
-
+    .st-completed { border-left-color: var(--success); }
+    .st-today { border-left-color: var(--primary); }
+    .st-overdue { border-left-color: var(--danger); }
+    .st-upcoming { border-left-color: var(--muted); }
     .flashcard {
-      width: 100%;
-      min-height: 220px;
-      background: linear-gradient(145deg, var(--surface), var(--surface-2));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      position: relative;
-      user-select: none;
+      background: var(--surface); border: 2px solid var(--primary); border-radius: 18px;
+      min-height: 210px; padding: 20px 16px; margin: 10px 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer;
     }
-
-    .flashcard-tag {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-text);
+    .fc-word { font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .fc-meaning { font-size: 19px; font-weight: 700; color: var(--success-text); margin-bottom: 8px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 12px; margin-bottom: 8px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 13.5px; cursor: pointer;
     }
-
-    .flashcard-hint {
-      position: absolute;
-      bottom: 12px;
-      font-size: 12px;
-      color: var(--text-muted);
+    .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success-text); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger-text); }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .form-ctrl {
+      width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 15px;
     }
-
-    .fc-word {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary-text);
-      margin-bottom: 6px;
+    .acc-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; background: var(--surface); overflow: hidden; }
+    .acc-btn {
+      width: 100%; padding: 13px 14px; background: none; border: none; color: var(--text);
+      font-size: 13.5px; font-weight: 700; text-align: left; display: flex; justify-content: space-between; cursor: pointer;
     }
-
-    .fc-sub {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      font-style: italic;
+    .acc-body { display: none; padding: 0 14px 14px; }
+    .acc-item.open .acc-body { display: block; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 60;
+      display: none; align-items: flex-end; justify-content: center;
     }
-
-    .fc-meaning {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--success-text);
-      margin-bottom: 10px;
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(var(--safe-bottom) + 20px);
     }
-
-    .fc-example {
-      font-size: 13.5px;
-      color: var(--text);
-      background: var(--surface);
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    /* Quiz Options */
-    .quiz-option {
-      width: 100%;
-      text-align: left;
-      padding: 14px;
-      margin-bottom: 10px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      min-height: 48px;
-      transition: all 0.15s ease;
-    }
-
-    .quiz-option.correct {
-      border-color: var(--success);
-      background-color: var(--success-soft);
-      color: var(--success-text);
-      font-weight: 700;
-    }
-
-    .quiz-option.wrong {
-      border-color: var(--danger);
-      background-color: var(--danger-soft);
-      color: var(--danger-text);
-    }
-
-    .quiz-explain {
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      font-size: 13.5px;
-      margin-top: 8px;
-      border-left: 3px solid var(--primary);
-    }
-
-    /* Progress Stats */
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-num {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .progress-bar-wrap {
-      width: 100%;
-      height: 10px;
-      background-color: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #2563eb, #10b981);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .form-control {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-2);
-      color: var(--text);
-      font-size: 14.5px;
-    }
-
-    /* Accordion */
-    .accordion-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      background: var(--surface);
-      overflow: hidden;
-    }
-
-    .accordion-btn {
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 14px;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .accordion-content {
-      display: none;
-      padding: 0 14px 14px 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .accordion-item.open .accordion-content {
-      display: block;
-    }
-
-    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background-color: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px calc(6px + var(--safe-bottom)) 4px;
-      z-index: 50;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: var(--surface);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(var(--safe-bottom) + 4px); z-index: 50;
     }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; min-height: 50px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .toast {
+      position: fixed; top: calc(var(--safe-top) + 64px); left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 99px;
+      font-size: 13px; font-weight: 600; z-index: 80; display: none; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>VSTEP B1 Master</h1>
+      <span>Lộ trình 10 tuần (2h/buổi) • Thi sau Tết 2027</span>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện Sáng/Tối">
+      <svg id="themeSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    </button>
+  </header>
 
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-height: 52px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 10px;
-    }
+  <div id="toast" class="toast"></div>
 
-    .nav-item.active {
-      color: var(--primary);
-    }
+  <main class="app-wrap">
+    <div id="alertBox"></div>
+    <section id="view-today" class="view active"></section>
+    <section id="view-schedule" class="view"></section>
+    <section id="view-review" class="view"></section>
+    <section id="view-progress" class="view"></section>
+  </main>
+
+  <div id="lessonModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span id="mBadge" class="badge"></span>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <h2 id="mTitle" style="font-size:17px; font-weight:800; margin-bottom:10px;"></h2>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>Hôm nay</span>
+    </button>
+    <button class="nav-btn" data-tab="schedule" onclick="switchTab('schedule')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Lịch biểu</span>
+    </button>
+    <button class="nav-btn" data-tab="review" onclick="switchTab('review')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      <span>Ôn tập & Quiz</span>
+    </button>
+    <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span>Tiến độ</span>
+    </button>
+  </nav>
+
+  <script>
+    // DỮ LIỆU 40 BUỔI HỌC VSTEP B1 (TRÍCH XUẤT TỪ TOÀN BỘ GIÁO TRÌNH EDULIFE)
+    const SESSIONS = [
+      { id:1, w:1, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Grammar & Vocab", dur:"110 phút",
+        t:"Buổi 1: Chủ ngữ, Danh từ & Từ vựng Sức khỏe", src:"1.2 Foundation (Bài 1-2) & Từ vựng Health",
+        tasks:[
+          {id:"1a", l:"Chặng 1 (70'): Nắm 3 loại Chủ ngữ (Đại từ, V-ing, Chủ ngữ giả It) & Danh từ không đếm được", d:"Tránh lỗi lặp chủ ngữ và thêm 's' vào information, advice, news"},
+          {id:"1b", l:"Chặng 2 (40'): Học 13 cụm từ chủ đề Health & 5 từ nối cơ bản", d:"Đặt 2 câu theo mẫu V-ing + helps people + V"}
+        ], q:"g1",
+        html:`<h3>1. Chủ ngữ & Danh từ cốt lõi</h3><ul><li><b>Danh động từ (V-ing):</b> Hành động làm chủ ngữ phải thêm <i>-ing</i> (<i>Doing exercise helps...</i>).</li><li><b>Chủ ngữ giả It:</b> <i>It is + adj + to V</i> (<i>It is relaxing to have a coffee</i>).</li><li><b>Danh từ không đếm được (không thêm s/es):</b> <i>information, advice, news, housework, money, knowledge, work</i>.</li></ul><h3>2. Từ vựng Health & Lifestyle</h3><div class="vocab-row"><b>Balanced diet</b><span>Chế độ ăn cân bằng</span></div><div class="vocab-row"><b>Immune system / Prevent diseases</b><span>Hệ miễn dịch / Phòng bệnh</span></div><div class="vocab-row"><b>Cardiovascular health</b><span>Sức khỏe tim mạch</span></div><div class="vocab-row"><b>Reduce stress / Mental well-being</b><span>Giảm căng thẳng / Sức khỏe tinh thần</span></div>`
+      },
+      { id:2, w:1, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Grammar & Vocab", dur:"110 phút",
+        t:"Buổi 2: Cụm danh từ, Mạo từ (a/an/the) & Từ vựng Công việc", src:"1.2 Foundation (Bài 3) & Từ vựng Work",
+        tasks:[
+          {id:"2a", l:"Chặng 1 (70'): Trật tự Cụm danh từ (Từ hạn định + Tính từ + Danh từ chính), Mạo từ a/an/the & Lượng từ", d:"Phân biệt many/a few (đếm được) vs much/a little (không đếm được)"},
+          {id:"2b", l:"Chặng 2 (40'): Học từ vựng chủ đề Work, Remote work & Automation", d:"Luyện mở rộng ý Speaking Part 1 chủ đề Work"}
+        ], q:"g1",
+        html:`<h3>1. Mạo từ & Lượng từ</h3><ul><li><b>a / an:</b> Dùng cho danh từ đếm được số ít lần đầu nhắc tới (<i>a university, an hour, an apple</i>).</li><li><b>the:</b> Dùng khi đã xác định, duy nhất (<i>the Sun</i>), địa điểm công cộng (<i>at the library</i>), so sánh nhất.</li><li><b>some / any:</b> <i>some</i> dùng trong câu khẳng định/lời mời; <i>any</i> dùng trong câu phủ định & nghi vấn.</li></ul><h3>2. Từ vựng Work & Career</h3><div class="vocab-row"><b>Work-life balance</b><span>Cân bằng công việc - cuộc sống</span></div><div class="vocab-row"><b>Burnout / Job satisfaction</b><span>Kiệt sức / Hài lòng công việc</span></div><div class="vocab-row"><b>Automation / Manual labor</b><span>Tự động hóa / Lao động chân tay</span></div>`
+      },
+      { id:3, w:1, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Grammar & Vocab", dur:"110 phút",
+        t:"Buổi 3: Ngữ động từ, Modal Verbs & Từ vựng Giáo dục - Công nghệ", src:"1.2 Foundation (Bài 4-5) & Từ vựng Education/Tech",
+        tasks:[
+          {id:"3a", l:"Chặng 1 (70'): Cấu trúc Ngữ động từ (Trợ động từ + not + V chính) & Động từ khuyết thiếu (can, should, must)", d:"Sau Modal Verbs luôn dùng V nguyên thể"},
+          {id:"3b", l:"Chặng 2 (40'): Học từ vựng chủ đề Education & Technology", d:"Ôn Flashcard chủ đề Công việc & Giáo dục"}
+        ], q:"g2",
+        html:`<h3>1. Ngữ động từ & Modal Verbs</h3><ul><li>Không bao giờ thiếu động từ: <i>They <b>are</b> in the room</i> (sai: <i>They in the room</i>).</li><li>Sau <i>can, could, should, must, will, would</i> + <b>V nguyên thể</b> (<i>Lan must finish her homework</i>).</li><li>Tiền tố động từ: <i>outweigh</i> (vượt trội hơn), <i>enrich</i> (làm giàu), <i>disagree</i>.</li></ul><h3>2. Từ vựng Education & Technology</h3><div class="vocab-row"><b>Academic performance</b><span>Thành tích học tập</span></div><div class="vocab-row"><b>Face-to-face interaction</b><span>Tương tác trực tiếp</span></div><div class="vocab-row"><b>Spread misinformation</b><span>Lan truyền tin sai lệch</span></div>`
+      },
+      { id:4, w:1, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Grammar & Vocab", dur:"110 phút",
+        t:"Buổi 4: 4 Thì cốt lõi VSTEP B1 & Từ vựng Môi trường", src:"1.2 Foundation (Bài 6) & Từ vựng Environment",
+        tasks:[
+          {id:"4a", l:"Chặng 1 (70'): Công thức & dấu hiệu 4 thì: Hiện tại đơn, Quá khứ đơn, Tương lai, Hiện tại hoàn thành", d:"Phân biệt will và be going to"},
+          {id:"4b", l:"Chặng 2 (40'): Học từ vựng chủ đề Environment & Climate change", d:"Áp dụng 4 thì để luyện nói quá khứ - hiện tại - tương lai"}
+        ], q:"g2",
+        html:`<h3>1. 4 Thì trọng tâm VSTEP B1</h3><ul><li><b>Hiện tại đơn:</b> Thói quen, sự thật (<i>always, usually, often, every day</i>).</li><li><b>Quá khứ đơn:</b> Đã chấm dứt trong quá khứ (<i>yesterday, last week, ago, in 2020</i>).</li><li><b>Tương lai:</b> <i>will + V</i> (dự đoán/lời hứa) vs <i>be going to + V</i> (kế hoạch sẵn).</li><li><b>Hiện tại hoàn thành (have/has + V3):</b> Trải nghiệm hoặc kéo dài tới hiện tại (<i>for, since, recently, already, yet</i>).</li></ul><h3>2. Từ vựng Environment</h3><div class="vocab-row"><b>Carbon emissions / Climate change</b><span>Khí thải carbon / Biến đổi khí hậu</span></div><div class="vocab-row"><b>Renewable energy / Single-use plastics</b><span>Năng lượng tái tạo / Nhựa dùng 1 lần</span></div>`
+      },
+      { id:5, w:2, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Grammar & Vocab", dur:"110 phút",
+        t:"Buổi 5: Tân ngữ, Trạng ngữ (in/on/at) & Từ vựng Gia đình", src:"1.2 Foundation (Bài 7-8) & Từ vựng Family",
+        tasks:[
+          {id:"5a", l:"Chặng 1 (70'): Tân ngữ trực tiếp/gián tiếp (to/for) & Quy tắc giới từ in - on - at", d:"Vị trí trạng từ tần suất: trước V thường, sau to be"},
+          {id:"5b", l:"Chặng 2 (40'): Học từ vựng chủ đề Family & Relationships", d:"Luyện mở rộng câu với Who/Where/When"}
+        ], q:"g2",
+        html:`<h3>1. Tân ngữ & Giới từ IN - ON - AT</h3><ul><li><b>Tân ngữ:</b> <i>give/send/lend + Vật + <b>to</b> + Người</i> | <i>buy/cook/make + Vật + <b>for</b> + Người</i>.</li><li><b>Thời gian:</b> <b>in</b> + năm/tháng/mùa/buổi; <b>on</b> + thứ/ngày; <b>at</b> + giờ/<i>night/noon</i>.</li><li><b>Địa điểm:</b> <b>in</b> + thành phố/xe hơi; <b>on</b> + bề mặt/xe buýt; <b>at</b> + điểm cụ thể (<i>at work/school</i>).</li></ul><h3>2. Từ vựng Family</h3><div class="vocab-row"><b>Moral values / Emotional support</b><span>Giá trị đạo đức / Hỗ trợ tinh thần</span></div><div class="vocab-row"><b>Intergenerational bond</b><span>Gắn kết giữa các thế hệ</span></div>`
+      },
+      { id:6, w:2, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Grammar & Vocab", dur:"110 phút",
+        t:"Buổi 6: Bổ ngữ & Từ vựng Du lịch - Văn hóa", src:"1.2 Foundation (Bài 9) & Từ vựng Travel/Culture",
+        tasks:[
+          {id:"6a", l:"Chặng 1 (70'): Bổ ngữ chủ ngữ (feel/become/look + adj) & Bổ ngữ tân ngữ (make/help + O + adj/V)", d:"Cấu trúc vàng viết luận: It helps people feel relaxed / makes people stressed"},
+          {id:"6b", l:"Chặng 2 (40'): Học từ vựng Travel & Culture + Hoàn thành bài tập cuối sách Foundation", d:"Chốt 100% ngữ pháp nền tảng"}
+        ], q:"v1",
+        html:`<h3>1. Bổ ngữ ăn điểm trong Nói & Viết</h3><ul><li><b>make + O + adj / V:</b> <i>Traffic jams make people stressed.</i></li><li><b>help + O + V / feel + adj:</b> <i>Traveling helps people broaden their horizons and feel happy.</i></li></ul><h3>2. Từ vựng Travel & Culture</h3><div class="vocab-row"><b>Preserve cultural heritage</b><span>Gìn giữ di sản văn hóa</span></div><div class="vocab-row"><b>Domestic tourism / Overcrowding</b><span>Du lịch nội địa / Quá tải khách</span></div>`
+      },
+      { id:7, w:2, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Vocabulary & Linking", dur:"110 phút",
+        t:"Buổi 7: Hệ thống Từ nối & Từ vựng Đô thị - Xã hội", src:"Từ nối.pdf & Từ vựng Urbanization/Crime",
+        tasks:[
+          {id:"7a", l:"Chặng 1 (65'): Thuộc 6 nhóm từ nối học thuật trong file Từ nối.pdf", d:"Quan điểm, Trình tự, Nguyên nhân, Kết quả, Đối lập, Ví dụ"},
+          {id:"7b", l:"Chặng 2 (45'): Học từ vựng Urbanization, Crime & Personal Development", d:"Lật 20 thẻ Flashcard"}
+        ], q:"v1",
+        html:`<h3>1. Bộ từ nối chuẩn Writing Task 2</h3><ul><li><b>Trình tự:</b> <i>Firstly, / First and foremost, ... Secondly, / Furthermore, ... Finally, ...</i></li><li><b>Nguyên nhân:</b> <i>Because / Since + S + V</i> | <i>Because of / Due to + N/V-ing</i>.</li><li><b>Kết quả:</b> <i>Therefore, / Hence, / As a result, + S + V</i>.</li><li><b>Đối lập:</b> <i>However, / On the other hand, ...</i> | <i>Although + S + V, S + V</i>.</li></ul><h3>2. Từ vựng Urbanization & Crime</h3><div class="vocab-row"><b>Traffic congestion / Affordable housing</b><span>Ùn tắc giao thông / Nhà ở giá rẻ</span></div><div class="vocab-row"><b>Cybercrime / Rehabilitation</b><span>Tội phạm mạng / Cải tạo phạm nhân</span></div>`
+      },
+      { id:8, w:2, p:"Giai đoạn 1: Nền tảng Ngữ pháp & Từ vựng", sk:"Paraphrase & Review", dur:"110 phút",
+        t:"Buổi 8: Từ đồng nghĩa – Trái nghĩa & Tổng ôn Giai đoạn 1", src:"2026 10 02_Từ đồng nghĩa-trái nghĩa_VSTEP.pdf",
+        tasks:[
+          {id:"8a", l:"Chặng 1 (65'): Học 30 cặp từ đồng nghĩa/trái nghĩa trọng tâm (advantage/benefit, solve/tackle, important/crucial...)", d:"Phục vụ Đọc hiểu và tránh lặp từ khi Viết"},
+          {id:"8b", l:"Chặng 2 (45'): Làm bài kiểm tra Quiz tổng hợp Giai đoạn 1", d:"Đạt >= 75% để sang Giai đoạn 2"}
+        ], q:"v2",
+        html:`<h3>Top cặp Từ đồng nghĩa hay thi nhất</h3><div class="vocab-row"><b>Advantage / Benefit / Merit</b><span>&ne; Disadvantage / Drawback</span></div><div class="vocab-row"><b>Important / Crucial / Vital / Essential</b><span>Quan trọng, thiết yếu</span></div><div class="vocab-row"><b>Solve / Tackle / Address / Deal with</b><span>Giải quyết vấn đề</span></div><div class="vocab-row"><b>Increase / Boost / Grow</b><span>&ne; Decrease / Reduce / Decline</span></div><div class="vocab-row"><b>Improve / Enhance</b><span>&ne; Deteriorate / Worsen</span></div>`
+      },
+      { id:9, w:3, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Reading Strategy", dur:"110 phút",
+        t:"Buổi 9: Reading Chiến thuật 1 – Phân bổ giờ & Ý chính/Tone", src:"01. Reading.pptx (Slide 1-23)",
+        tasks:[
+          {id:"9a", l:"Chặng 1 (70'): Nắm thang điểm (15-16/40 câu = 4.0 B1), chia thời gian 35'-20'-5' & mẹo làm câu Main Idea", d:"Làm câu ý chính cuối cùng sau khi đã làm các câu chi tiết"},
+          {id:"9b", l:"Chặng 2 (40'): Thực hành nhận diện bố cục đoạn văn & Tone giọng (Informative, Persuasive, Concerned)", d:"Làm 5 ví dụ trong slide 01. Reading.pptx"}
+        ], q:"r",
+        html:`<h3>Chiến thuật 60 phút Reading đạt B1</h3><ul><li><b>Mục tiêu:</b> Đúng <b>15–16/40 câu</b> = 4.0 điểm. Không bỏ trống câu nào.</li><li><b>Passage 1 & 2 (20 câu dễ):</b> Dành <b>32–35 phút</b> làm thật kỹ để ăn chắc 12–15 câu.</li><li><b>Passage 3 & 4 (20 câu khó):</b> Dành <b>20–23 phút</b>, ưu tiên câu từ vựng, từ quy chiếu, chi tiết có số/tên riêng.</li></ul>`
+      },
+      { id:10, w:3, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Reading Strategy", dur:"110 phút",
+        t:"Buổi 10: Reading Chiến thuật 2 – Chi tiết, Quy chiếu & Từ vựng", src:"01. Reading.pptx (Slide 24-48)",
+        tasks:[
+          {id:"10a", l:"Chặng 1 (70'): Kỹ thuật định vị từ khóa, câu NOT/EXCEPT và câu điền vào ô trống [A][B][C][D]", d:"Khoanh vùng 3-4 câu quanh từ khóa và loại trừ"},
+          {id:"10b", l:"Chặng 2 (40'): Thực hành dạng Reference (The word 'it/they' refers to...) & đoán nghĩa từ vựng", d:"Đọc câu chứa từ quy chiếu và 1 câu ngay trước đó"}
+        ], q:"r",
+        html:`<h3>Mẹo xử lý nhanh câu hỏi Đọc hiểu</h3><ul><li><b>Câu NOT / EXCEPT:</b> Đọc 4 đáp án trước &rarr; dò vào bài, thấy đúng thì <b>LOẠI</b>, không có/nói ngược thì <b>CHỌN</b>.</li><li><b>Câu quy chiếu (refers to):</b> Đọc câu chứa từ được hỏi + 1 câu liền trước.</li><li><b>Câu từ vựng:</b> Đoán sắc thái tích cực (+) hay tiêu cực (-) qua ngữ cảnh xung quanh.</li></ul>`
+      },
+      { id:11, w:3, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Listening Strategy", dur:"110 phút",
+        t:"Buổi 11: Listening Part 1 & Phương pháp Nghe 3 bước", src:"02-listening-part-1.pptx",
+        tasks:[
+          {id:"11a", l:"Chặng 1 (60'): Nắm quy trình Nghe 3 bước & 3 bẫy kinh điển ở Part 1 (8 câu)", d:"Bẫy giờ giấc cộng/trừ, bẫy phủ định, bẫy từ chuyển hướng but/however"},
+          {id:"11b", l:"Chặng 2 (50'): Thực hành Part 1 Test 1-2 (Bộ 7 Đề) + đọc Tapescript", d:"Mục tiêu đúng 5-6/8 câu Part 1"}
+        ], q:"l",
+        html:`<h3>Quy trình Nghe 3 bước & Mẹo Part 1</h3><ul><li><b>Bước 1:</b> Nghe 1 lần chọn đáp án &rarr; <b>Bước 2:</b> Nghe lại câu phân vân &rarr; <b>Bước 3:</b> Mở Tapescript vừa nghe vừa dò chữ.</li><li><b>Mẹo Part 1:</b> Câu hỏi mục đích thông báo nằm ngay 2 câu đầu; nghe kỹ từ <b>but / however</b> để tránh bẫy nhắc nhiều đáp án.</li></ul>`
+      },
+      { id:12, w:3, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Listening Strategy", dur:"110 phút",
+        t:"Buổi 12: Listening Part 2 & Part 3 – Take-note & Từ đồng nghĩa", src:"03-listening-part-2.pptx & 04-listening-part-3.pptx",
+        tasks:[
+          {id:"12a", l:"Chặng 1 (60'): Quy luật thứ tự câu hỏi Part 2 (12 câu) & kỹ thuật Take-note nhanh", d:"Mất câu nào bỏ qua ngay để bám câu tiếp theo"},
+          {id:"12b", l:"Chặng 2 (50'): Cách bắt từ đồng nghĩa trong Part 3 (15 câu) qua 3 bài giảng mẫu", d:"Mục tiêu toàn bài Nghe: 12-14/35 câu"}
+        ], q:"l",
+        html:`<h3>Chiến thuật Part 2 & Part 3</h3><ul><li>Câu hỏi đi đúng theo trình tự từ trên xuống dưới của bài nghe.</li><li>Ghi tắt từ khóa ra nháp (VD: <i>@ library, 2pm</i>). Nếu lỡ 1 câu, lập tức chuyển mắt sang câu tiếp theo.</li></ul>`
+      },
+      { id:13, w:4, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Speaking Template", dur:"110 phút",
+        t:"Buổi 13: Speaking Part 1 – Khung trả lời & Mở rộng ý", src:"05-tong-quan-speaking & 3 [Speaking].docx",
+        tasks:[
+          {id:"13a", l:"Chặng 1 (65'): Học thuộc Template Part 1 (3 phút - 6 câu) & cách đổi đại từ you -> I, your -> my", d:"Phân biệt câu Yes/No, Wh- và lựa chọn A or B"},
+          {id:"13b", l:"Chặng 2 (45'): Thuộc 4 cách mở rộng ý (Because it is + adj, help me + V, 3W1H, PPF) & câu chữa cháy", d:"Đọc to thành tiếng cho trôi chảy"}
+        ], q:"s",
+        html:`<h3>Template Speaking Part 1 (3 phút)</h3><div class="tpl-box">I am going to talk about [Topic 1].<br>For the first question, [nhắc lại câu hỏi 1, đổi you &rarr; I]. Well, [trả lời trọng tâm] because it is [tính từ] and can help me [động từ]. I usually do it with my friends on weekends.<br>Now, moving on to the topic about [Topic 2]...</div>`
+      },
+      { id:14, w:4, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Speaking Template", dur:"110 phút",
+        t:"Buổi 14: Speaking Part 2 & Part 3 – Khung Thảo luận & Mind-map", src:"06-speaking-part-2.pptx & 07-speaking-part-3.pptx",
+        tasks:[
+          {id:"14a", l:"Chặng 1 (60'): Học thuộc Template Part 2 (4 phút): Chọn 1 phương án + 2 ưu điểm, loại 2 phương án còn lại", d:"Dùng bảng tính từ tích cực/tiêu cực đa năng"},
+          {id:"14b", l:"Chặng 2 (50'): Học thuộc Template Part 3 (5 phút): Phát triển 3 nhánh Mind-map + 1-2 câu Follow-up", d:"Đợi hết 60s chuẩn bị mới bắt đầu nói"}
+        ], q:"s",
+        html:`<h3>Template Speaking Part 2 & Part 3</h3><div class="tpl-box"><b>Part 2:</b> I'm going to talk about the situation: [đọc đề]. In my view, <b>[chọn]</b> is the best choice because first, it is [ưu điểm 1 & 2], and second, I can [lợi ích]. Option <b>[loại 1]</b> is not suitable as it is [nhược điểm], and option <b>[loại 2]</b> is also not the best since it is [nhược điểm]. In short, <b>[chọn]</b> is the most suitable one.</div><div class="tpl-box"><b>Part 3:</b> I'm going to talk about the topic <b>[Topic]</b>. First and foremost is <b>[Idea 1]</b> because it is important. Therefore, people can feel [adj]. Second is <b>[Idea 2]</b>... Last but not least is <b>[Idea 3]</b>... In short, I strongly agree that <b>[Topic]</b>.</div>`
+      },
+      { id:15, w:4, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Writing Task 1 B1", dur:"110 phút",
+        t:"Buổi 15: Writing Task 1 (Viết thư B1) – Thân mật & Trang trọng", src:"6 B1 - Tổng hợp temp viết.docx & 07-tong-quan-viet-thu.pptx",
+        tasks:[
+          {id:"15a", l:"Chặng 1 (60'): Học thuộc lòng khung Mở thư - Thân thư - Kết thư Thân mật (Informal)", d:"Tối thiểu 120 từ trong 20 phút (chiếm 1/3 điểm Writing)"},
+          {id:"15b", l:"Chặng 2 (50'): Học thuộc khung Thư Trang trọng (Formal) & quy tắc cấm viết tắt, cấm ký tên tiếng Việt", d:"Chép khung mẫu ra sổ tay"}
+        ], q:"w1",
+        html:`<h3>Khung Thư Thân Mật chuẩn B1</h3><div class="tpl-box"><b>Dear [Tên tiếng Anh],</b><br>How are you? I hope that you're in the pink of health. I'm happy to receive your letter, and I'd like to say sorry for replying this late. I'm writing this letter to [mục đích viết thư].<br>Let me tell you about <b>[yêu cầu 1]</b>... Oh, and speaking of <b>[yêu cầu 2]</b>... If you ask me about <b>[yêu cầu 3]</b>...<br>That's all for now. I'm really looking forward to hearing from you. <b>Your best friend,</b></div>`
+      },
+      { id:16, w:4, p:"Giai đoạn 2: Chiến thuật & Khung mẫu B1", sk:"Writing Task 2 B1", dur:"110 phút",
+        t:"Buổi 16: Writing Task 2 (Viết luận B1) – 5 Dạng luận & Cách lấy ý", src:"6 B1 - Tổng hợp temp viết.docx",
+        tasks:[
+          {id:"16a", l:"Chặng 1 (65'): Thuộc lòng khung Mở - Thân - Kết của 3 nhóm luận chính (Lợi-Hại, Nguyên nhân/Vấn đề-Giải pháp, Quan điểm)", d:"Tối thiểu 250 từ trong 40 phút (chiếm 2/3 điểm Writing)"},
+          {id:"16b", l:"Chặng 2 (45'): Thuộc 6 khía cạnh lấy ý tưởng (Sức khỏe, Công việc/Học tập, Tiền/Thời gian, Chất lượng sống, Xã hội, Môi trường)", d:"Làm Quiz kiểm tra dạng đề"}
+        ], q:"w2",
+        html:`<h3>Khung Luận Lợi – Hại chuẩn B1</h3><div class="tpl-box"><b>Mở:</b> In this day and age, <b>[Vấn đề]</b> is becoming increasingly popular. While some people assume that it is harmful, others think that it can have some positive impacts. I believe that the benefits of it outweigh the drawbacks. This essay will analyze this issue in more detail.<br><b>Thân 1:</b> On the one hand, <b>[Vấn đề]</b> can bring several benefits. Firstly, it can help people [V1]... Secondly, it can help people [V2]...<br><b>Thân 2:</b> On the other hand, <b>[Vấn đề]</b> can also have many drawbacks. First and foremost, it can make people [V/adj 1]... Second, it can make people [V/adj 2]...<br><b>Kết:</b> In conclusion, taking everything into account, <b>[Vấn đề]</b> has several positive and negative impacts. In my opinion, the advantages outweigh the disadvantages.</div>`
+      },
+      { id:17, w:5, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Speaking Practice", dur:"110 phút",
+        t:"Buổi 17: Thực hành Speaking Đề thi thật ĐH Văn Lang", src:"[VSTEP - Luyện đề tháng 9.2026] VLU 12_09.docx.pdf",
+        tasks:[
+          {id:"17a", l:"Chặng 1 (60'): Luyện nói Part 1 (High-risk Sports & Health) và Part 2 (Giải pháp giảm ùn tắc giao thông)", d:"Bấm đồng hồ đúng 3' Part 1 và 4' Part 2"},
+          {id:"17b", l:"Chặng 2 (50'): Luyện nói Part 3 (Lợi ích thư viện công cộng) + tự ghi âm đối chiếu cột B1", d:"Kiểm tra độ trôi chảy"}
+        ], q:"s",
+        html:`<h3>Đề thi thật ĐH Văn Lang</h3><ul><li><b>Part 1:</b> High-risk Sports & Health & Well-being.</li><li><b>Part 2:</b> Giảm tắc nghẽn giao thông: Nâng cao ý thức luật / Cải thiện giao thông công cộng / Thu phí xe cá nhân vào trung tâm.</li><li><b>Part 3:</b> Public libraries offer significant benefits to the community (<i>Reliable resources, Fostering reading habits, Environmental benefits</i>).</li></ul>`
+      },
+      { id:18, w:5, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Speaking Practice", dur:"110 phút",
+        t:"Buổi 18: Thực hành Speaking Bộ đề tủ (Đề 1 – Đề 7)", src:"9 Cập nhật đề VSTEP.docx (Speaking 1-7)",
+        tasks:[
+          {id:"18a", l:"Chặng 1 (60'): Luyện Part 1: Weather, Hobbies, Reading, Charity, Family, Outdoor activities, Daily routines", d:"Trả lời 2-3 câu mỗi câu hỏi"},
+          {id:"18b", l:"Chặng 2 (50'): Luyện Part 2 & Part 3: Giao tiếp trực tiếp, Tác hại chơi game, Lợi ích của AI", d:"Áp dụng template Part 2 & 3"}
+        ], q:"s",
+        html:`<h3>Trọng tâm Speaking Tủ 1–7</h3><ul><li><b>Đề 1 (HANU):</b> Face-to-face communication gives a lot of benefits.</li><li><b>Đề 4 (HUST):</b> Problems caused by spending too much time playing games.</li><li><b>Đề 5 (VLU):</b> Using AI can bring a lot of advantages to people.</li></ul>`
+      },
+      { id:19, w:5, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Speaking Practice", dur:"110 phút",
+        t:"Buổi 19: Thực hành Speaking Bộ đề tủ (Đề 8 – Đề 15)", src:"9 Cập nhật đề VSTEP.docx (Speaking 8-15)",
+        tasks:[
+          {id:"19a", l:"Chặng 1 (60'): Luyện Part 1: Green tea, Shopping, Color, Saving money, Books, Neighborhood, Subjects, Teachers", d:"Tập phản xạ nói ngay không ngập ngừng"},
+          {id:"19b", l:"Chặng 2 (50'): Luyện Part 2 & Part 3: Tái chế rác thải, Xe điện (EVs), Cách học Lịch sử hiệu quả", d:"Bấm giờ thu âm 2 đề trọn vẹn 12 phút"}
+        ], q:"s",
+        html:`<h3>Trọng tâm Speaking Tủ 8–15</h3><ul><li><b>Đề 12:</b> AI plays a significant role in modern education.</li><li><b>Đề 13:</b> Recycling has become highly crucial in modern society.</li><li><b>Đề 14:</b> The rising popularity of electric vehicles (EVs).</li></ul>`
+      },
+      { id:20, w:5, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Speaking Practice", dur:"110 phút",
+        t:"Buổi 20: Thực hành Speaking Bộ đề tủ (Đề 16 – Đề 22)", src:"9 Cập nhật đề VSTEP.docx (Speaking 16-22)",
+        tasks:[
+          {id:"20a", l:"Chặng 1 (60'): Luyện Part 1: Living environment, Teamwork, Free time, Noise, Exercise, Income, Banking", d:"Kết hợp tính từ đa năng"},
+          {id:"20b", l:"Chặng 2 (50'): Luyện Part 2 & Part 3: Lối sống lành mạnh, Tập thể dục, Bảo vệ môi trường, Thể thao đồng đội", d:"Hoàn thành 22 đề Speaking tủ"}
+        ], q:"s",
+        html:`<h3>Trọng tâm Speaking Tủ 16–22</h3><ul><li><b>Đề 16:</b> Maintaining a healthy lifestyle brings numerous benefits.</li><li><b>Đề 18:</b> Regular physical exercise is beneficial for people of all ages.</li><li><b>Đề 21:</b> Playing team sports provides numerous development benefits.</li></ul>`
+      },
+      { id:21, w:6, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Writing Task 1", dur:"110 phút",
+        t:"Buổi 21: Luyện viết Thư Thân mật (Mời, Khuyên nhủ, Du lịch)", src:"09-thu-than-mat.pptx & Đề mẫu Writing (Test 1-15)",
+        tasks:[
+          {id:"21a", l:"Chặng 1 (60'): Phân tích 3 bài mẫu thư thân mật (Test 1: TV, Test 4: Lễ hội Tết, Test 5: Chỉ đường)", d:"Gạch chân các cụm từ mở/kết thư hay"},
+          {id:"21b", l:"Chặng 2 (50'): Tự viết 2 lá thư thân mật trong 20 phút/bài (Đề 4: Đi Đà Lạt & Đề 8: Khuyên giảm cân)", d:"Kiểm tra đủ >= 120 từ"}
+        ], q:"w1",
+        html:`<h3>Thực hành Thư Thân mật</h3><p><b>Đề 1 (HUST):</b> Phản hồi lời mời lên Đà Lạt của Thomas (cảm ơn, xác nhận tham gia, kế hoạch đi lại, đề xuất hoạt động).</p><p><b>Đề 2 (VLU):</b> Khuyên bạn Sophie cách giảm cân lành mạnh, bài tập và chế độ ăn cho sinh viên.</p>`
+      },
+      { id:22, w:6, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Writing Task 1", dur:"110 phút",
+        t:"Buổi 22: Luyện viết Thư Trang trọng (Phàn nàn, Xin lỗi, Hỏi thông tin)", src:"Đề mẫu Writing (Test 7, 23, 28) & CHỮA ĐỀ 25.10.26",
+        tasks:[
+          {id:"22a", l:"Chặng 1 (60'): Đọc phân tích thư phàn nàn (Test 7) & thư cung cấp thông tin khóa học (Đề UFM 21/10)", d:"Chú ý văn phong trang trọng, không viết tắt"},
+          {id:"22b", l:"Chặng 2 (50'): Tự viết 2 thư trang trọng trong 20 phút/bài (Đề 20: Khách sạn xin lỗi khách & Đề 24: Hoàn tiền dịch vụ)", d:"Dùng đúng Yours faithfully / Yours sincerely"}
+        ], q:"w1",
+        html:`<h3>Mẫu câu Thư Trang trọng</h3><ul><li><i>I am writing to express my sincere apologies for... / express my dissatisfaction with...</i></li><li><i>To resolve this issue, we would like to offer you a full refund.</i></li></ul>`
+      },
+      { id:23, w:6, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Writing Task 2", dur:"110 phút",
+        t:"Buổi 23: Luyện viết luận Dạng 1 – Advantages & Disadvantages", src:"13-luan-advatages-disadvantages.pptx & CHỮA ĐỀ 25.10.26",
+        tasks:[
+          {id:"23a", l:"Chặng 1 (50'): Đọc bài mẫu B1 đề 'Rời thành phố về quê sống' (CHỮA ĐỀ 25.10.26)", d:"Nắm cách ghép ý vào khung B1"},
+          {id:"23b", l:"Chặng 2 (60'): Bấm 40 phút viết bài ~260 từ: 'Discuss the advantages and disadvantages of AI'", d:"Đếm từ và soát lỗi ngữ pháp"}
+        ], q:"w2",
+        html:`<h3>Gợi ý ý tưởng đề AI (Lợi – Hại)</h3><ul><li><b>Lợi:</b> Tăng năng suất làm việc (<i>increase working performance</i>), tiết kiệm thời gian (<i>save time</i>).</li><li><b>Hại:</b> Thay thế lao động gây thất nghiệp (<i>increase unemployment rate</i>), làm giảm tư duy độc lập.</li></ul>`
+      },
+      { id:24, w:6, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Writing Task 2", dur:"110 phút",
+        t:"Buổi 24: Luyện viết luận Dạng 2 – Opinion (Agree / Disagree)", src:"12-luan-opinion-essay.pptx & 6 B1",
+        tasks:[
+          {id:"24a", l:"Chặng 1 (50'): Học khung bài luận 1 quan điểm + đoạn phản biện ngắn quan điểm trái chiều", d:"Xem bài mẫu Đánh thuế đồ ăn nhanh"},
+          {id:"24b", l:"Chặng 2 (60'): Bấm 40 phút viết bài: 'Smoking should be banned in public places. Agree or disagree?'", d:"Áp dụng từ vựng Health đã học"}
+        ], q:"w2",
+        html:`<h3>Khung Luận Quan điểm B1</h3><div class="tpl-box"><b>Mở:</b> In this day and age, [chủ đề] is becoming increasingly popular. It is argued that [quan điểm đề bài]. In my opinion, I completely agree with this point of view.<br><b>Thân 1:</b> There are several reasons supporting my viewpoint...<br><b>Thân 2:</b> Despite this, some people may say that [ý trái chiều]. However, these arguments overlook some important aspects analyzed above.</div>`
+      },
+      { id:25, w:7, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Writing Task 2", dur:"110 phút",
+        t:"Buổi 25: Luyện viết luận Dạng 3 – Discussion (Discuss both views)", src:"Handout - Viết luận Discussion.pdf",
+        tasks:[
+          {id:"25a", l:"Chặng 1 (50'): Đọc phân tích bài mẫu 'Đại học vs Đi làm ngay' trong Handout Discussion", d:"Chia 2 đoạn thân bài cho 2 quan điểm"},
+          {id:"25b", l:"Chặng 2 (60'): Bấm 40 phút viết bài: 'Using mobile phones while driving: acceptable vs banned completely'", d:"Đề thi thật HANU"}
+        ], q:"w2",
+        html:`<h3>Khung Luận Thảo luận (Discuss both views)</h3><div class="tpl-box"><b>Mở:</b> While some people argue that [quan điểm 1], others believe that [quan điểm 2]. In my opinion, I agree with the second view.<br><b>Thân 1:</b> On the one hand, [quan điểm 1]...<br><b>Thân 2:</b> On the other hand, I firmly believe that [quan điểm 2]...</div>`
+      },
+      { id:26, w:7, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Writing Task 2", dur:"110 phút",
+        t:"Buổi 26: Luyện viết luận Dạng 4 – Causes / Problems & Solutions", src:"15-luan-causes-problems-solutions.pptx & 6 B1",
+        tasks:[
+          {id:"26a", l:"Chặng 1 (50'): Học công thức Nguyên nhân (Luật chưa chặt + Ý thức thấp) & Giải pháp tương ứng", d:"Xem 2 bài mẫu trong Slide 15"},
+          {id:"26b", l:"Chặng 2 (60'): Bấm 40 phút viết bài: 'Plastic waste: negative effects and solutions'", d:"Đề thi thật HCMUE"}
+        ], q:"w2",
+        html:`<h3>Công thức Nguyên nhân & Giải pháp</h3><ul><li><b>Nguyên nhân:</b> <i>The government has not introduced strict policies...</i> + <i>People have low awareness...</i></li><li><b>Giải pháp:</b> <i>The government should introduce strict laws...</i> + <i>Schools and media should raise people's awareness...</i></li></ul>`
+      },
+      { id:27, w:7, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Writing Task 2", dur:"110 phút",
+        t:"Buổi 27: Luyện viết luận Dạng 5 – Direct Questions (Câu hỏi 2 vế)", src:"16-luan-direct-questions.pptx & Handout Direct question",
+        tasks:[
+          {id:"27a", l:"Chặng 1 (50'): Đọc 2 bài mẫu trong Slide 16 (Tiền & Hạnh phúc; Chia sẻ thông tin cá nhân)", d:"Thân bài 1 trả lời câu hỏi 1, Thân bài 2 trả lời câu hỏi 2"},
+          {id:"27b", l:"Chặng 2 (60'): Bấm 40 phút viết bài: 'Is wealth the best measure of success? What makes a successful person?'", d:"Dùng gợi ý trong Handout"}
+        ], q:"w2",
+        html:`<h3>Bố cục Direct Questions</h3><p>Đề có 2 câu hỏi trực tiếp &rarr; Mở bài trả lời ngắn cả 2 câu &rarr; Thân bài 1 giải quyết trọn câu 1 &rarr; Thân bài 2 giải quyết trọn câu 2 &rarr; Kết bài tóm tắt lại.</p>`
+      },
+      { id:28, w:7, p:"Giai đoạn 3: Thực hành sâu 4 kỹ năng", sk:"Reading & Listening", dur:"110 phút",
+        t:"Buổi 28: Tổng lực Reading & Listening Test 1 (Trước nghỉ Tết)", src:"Bộ 7 Đề Luyện Tập Vstep (Test 1)",
+        tasks:[
+          {id:"28a", l:"Chặng 1 (60'): Làm trọn 40 câu Reading Test 1 (bấm đúng 60 phút) & chấm Key trang 127", d:"Mục tiêu >= 16/40 câu"},
+          {id:"28b", l:"Chặng 2 (50'): Làm Listening Test 1 (40') & đọc Tapescript trang 94-98", d:"Hoàn thành Giai đoạn 3 trước Tết"}
+        ], q:"r",
+        html:`<h3>Tổng kết trước kỳ nghỉ Tết Âm lịch</h3><p>Trong tuần nghỉ Tết, bạn chỉ cần mở mục <b>Ôn tập & Quiz</b> 15 phút/ngày để lật Flashcard và nhẩm lại khung mẫu Writing/Speaking để giữ nhịp.</p>`
+      },
+      { id:29, w:8, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Full Mock Test", dur:"120 phút",
+        t:"Buổi 29: Giải đề Full Test 2 (Bộ 7 Đề)", src:"Bộ 7 Đề Luyện Tập Vstep (Test 2 - Trang 16)",
+        tasks:[
+          {id:"29a", l:"Chặng 1 (70'): Làm Reading Test 2 (60') & chấm Key trang 132", d:"Tập trung ăn điểm Passage 1 & 2"},
+          {id:"29b", l:"Chặng 2 (50'): Luyện Listening Test 2 + đối chiếu bài mẫu Writing/Speaking B1", d:"Chủ đề: Online shopping & Favourite day"}
+        ], q:"m",
+        html:`<h3>Trọng tâm Test 2</h3><p>Writing Task 1: <i>Favourite day of the week</i> | Writing Task 2: <i>Online shopping vs In-store shopping</i> (Lợi - Hại).</p>`
+      },
+      { id:30, w:8, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Full Mock Test", dur:"120 phút",
+        t:"Buổi 30: Giải đề Full Test 3 (Bộ 7 Đề)", src:"Bộ 7 Đề Luyện Tập Vstep (Test 3 - Trang 30)",
+        tasks:[
+          {id:"30a", l:"Chặng 1 (70'): Làm Reading Test 3 (60') & chấm Key trang 136", d:"Kiểm soát thời gian mỗi bài đọc"},
+          {id:"30b", l:"Chặng 2 (50'): Luyện Listening Test 3 + lập dàn ý Writing & nói Speaking Test 3", d:"Chủ đề: Travel alone vs with a companion"}
+        ], q:"m",
+        html:`<h3>Trọng tâm Test 3</h3><p>Writing Task 1: Kể về kỳ nghỉ sắp tới | Writing Task 2: <i>Travel with a companion vs Travel alone</i>.</p>`
+      },
+      { id:31, w:8, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Full Mock Test", dur:"120 phút",
+        t:"Buổi 31: Giải đề Full Test 4 (Bộ 7 Đề)", src:"Bộ 7 Đề Luyện Tập Vstep (Test 4 - Trang 42)",
+        tasks:[
+          {id:"31a", l:"Chặng 1 (70'): Làm Reading Test 4 (60') & chấm Key trang 141", d:"Ghi lại 10 cặp từ đồng nghĩa mới"},
+          {id:"31b", l:"Chặng 2 (50'): Luyện Listening Test 4 + đối chiếu bài mẫu Writing/Speaking B1", d:"Chủ đề: Đánh thuế xe hơi cá nhân"}
+        ], q:"m",
+        html:`<h3>Trọng tâm Test 4</h3><p>Writing Task 1: Kể về công việc mới | Writing Task 2: Đánh thuế nặng xe hơi cá nhân để phát triển giao thông công cộng.</p>`
+      },
+      { id:32, w:8, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Full Mock Test", dur:"120 phút",
+        t:"Buổi 32: Giải đề Full Test 5 (Bộ 7 Đề)", src:"Bộ 7 Đề Luyện Tập Vstep (Test 5 - Trang 57)",
+        tasks:[
+          {id:"32a", l:"Chặng 1 (70'): Làm Reading Test 5 (60') & chấm Key trang 145", d:"Ưu tiên làm Passage 4 (Waste Management) trước"},
+          {id:"32b", l:"Chặng 2 (50'): Luyện Listening Test 5 + đọc bài mẫu B1 đề Cấm hút thuốc trang 148", d:"So sánh bài viết của mình với mẫu B1"}
+        ], q:"m",
+        html:`<h3>Trọng tâm Test 5</h3><p>Writing Task 1: Mời bạn đến thăm thành phố của bạn | Writing Task 2: <i>Smoking should be banned in public places</i>.</p>`
+      },
+      { id:33, w:9, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Full Mock Test", dur:"120 phút",
+        t:"Buổi 33: Giải đề Full Test 6 (Bộ 7 Đề)", src:"Bộ 7 Đề Luyện Tập Vstep (Test 6 - Trang 71)",
+        tasks:[
+          {id:"33a", l:"Chặng 1 (70'): Làm Reading Test 6 (60') & chấm Key trang 150", d:"Chủ đề: TV Review, Quảng cáo, Thổ dân Úc"},
+          {id:"33b", l:"Chặng 2 (50'): Luyện Listening Test 6 + viết thư xin sếp đi học khóa đào tạo", d:"Đối chiếu mẫu trang 151"}
+        ], q:"m",
+        html:`<h3>Trọng tâm Test 6</h3><p>Writing Task 1 (Formal): Xin quản lý cho tham gia khóa đào tạo | Writing Task 2: Tác động của game máy tính với trẻ em.</p>`
+      },
+      { id:34, w:9, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Full Mock Test", dur:"120 phút",
+        t:"Buổi 34: Giải đề Full Test 7 (Hoàn tất Bộ 7 Đề)", src:"Bộ 7 Đề Luyện Tập Vstep (Test 7 - Trang 86)",
+        tasks:[
+          {id:"34a", l:"Chặng 1 (70'): Làm Reading Test 7 (60') & chấm Key trang 155", d:"Tính điểm trung bình cả 7 đề Reading"},
+          {id:"34b", l:"Chặng 2 (50'): Luyện Listening Test 7 + Writing & Speaking Test 7", d:"Thư phàn nàn nhà hàng & Luận về du lịch cộng đồng"}
+        ], q:"m",
+        html:`<h3>Trọng tâm Test 7</h3><p>Writing Task 1 (Formal): Phàn nàn chất lượng món ăn và phục vụ tại nhà hàng | Writing Task 2: Du lịch theo tour tới vùng sâu vùng xa.</p>`
+      },
+      { id:35, w:9, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Extended Practice", dur:"110 phút",
+        t:"Buổi 35: Luyện đề mở rộng Test 8 (Cuốn 10 Bộ đề)", src:"8 01. 10 Bộ đề VSTEP.docx.pdf (Test 8)",
+        tasks:[
+          {id:"35a", l:"Chặng 1 (65'): Làm Reading Test 8 (4 bài đọc)", d:"Rèn tốc độ đọc tìm từ khóa"},
+          {id:"35b", l:"Chặng 2 (45'): Lập dàn ý Writing Test 8 & luyện nói Speaking Test 8", d:"Chủ đề: Máy móc thay thế sức lao động"}
+        ], q:"r",
+        html:`<h3>Trọng tâm Test 8</h3><p>Writing Task 1: Xin kinh nghiệm du lịch từ bạn | Writing Task 2: Máy móc dần thay thế con người trong công việc (Vấn đề & Giải pháp).</p>`
+      },
+      { id:36, w:9, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Extended Practice", dur:"110 phút",
+        t:"Buổi 36: Luyện đề mở rộng Test 9 & Test 10", src:"8 01. 10 Bộ đề VSTEP.docx.pdf (Test 9-10)",
+        tasks:[
+          {id:"36a", l:"Chặng 1 (65'): Làm 4 bài đọc chọn lọc từ Test 9 & Test 10", d:"Tập trung câu từ vựng & chi tiết"},
+          {id:"36b", l:"Chặng 2 (45'): Luyện nói Speaking Test 9 & 10 (Tiếng ồn, Màu sắc, Thư viện, Tái chế)", d:"Giữ nhịp nói trôi chảy"}
+        ], q:"s",
+        html:`<h3>Trọng tâm Test 9 & 10</h3><p>Test 9: Xin nghỉ phép & Đồ ăn nhanh | Test 10: Xin lỗi hàng xóm vì tiệc ồn ào & Tội phạm thanh thiếu niên.</p>`
+      },
+      { id:37, w:10, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Hot Topics Sprint", dur:"110 phút",
+        t:"Buổi 37: Quét đề tủ Writing cập nhật (Đề 1 – Đề 21)", src:"9 Cập nhật đề VSTEP.docx (Writing 1-21)",
+        tasks:[
+          {id:"37a", l:"Chặng 1 (60'): Đọc dịch nhanh 21 đề Task 1 & xác định văn phong (Formal / Informal)", d:"Gạch chân 3 yêu cầu từng đề"},
+          {id:"37b", l:"Chặng 2 (50'): Gạch dàn ý tiếng Anh nhanh cho 21 đề Task 2", d:"Ô nhiễm ánh sáng, Tấn công mạng, Nhảy việc, Dịch máy..."}
+        ], q:"w2",
+        html:`<h3>Đề tủ nổi bật 1–21</h3><ul><li><b>Light pollution (Đề 6):</b> Nguyên nhân & Giải pháp.</li><li><b>Cyberattacks (Đề 8) & Job hopping (Đề 9):</b> Nguyên nhân & Ảnh hưởng.</li><li><b>Machine translation (Đề 12):</b> Lợi & Hại.</li></ul>`
+      },
+      { id:38, w:10, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Hot Topics Sprint", dur:"110 phút",
+        t:"Buổi 38: Quét đề tủ Writing cập nhật (Đề 22 – Đề 42)", src:"9 Cập nhật đề VSTEP.docx (Writing 22-42)",
+        tasks:[
+          {id:"38a", l:"Chặng 1 (60'): Lập dàn ý nhanh Đề 22 – 32 (Gap year, Chia sẻ quá mức trên MXH, Bỏ đếm giây đèn đỏ)", d:"Chuẩn bị sẵn ý tưởng cho các đề lạ"},
+          {id:"38b", l:"Chặng 2 (50'): Lập dàn ý nhanh Đề 33 – 42 (Nghiện màn hình ở trẻ, Viết nhật ký, Chia sẻ việc nhà)", d:"Hoàn thành quét toàn bộ 42 đề tủ"}
+        ], q:"w2",
+        html:`<h3>Gợi ý ý tưởng đề lạ 22–42</h3><ul><li><b>Bỏ đếm giây đèn giao thông (Đề 30):</b> (+) Giảm phóng nhanh vượt đèn; (-) Gây bối rối dễ phanh gấp.</li><li><b>Viết nhật ký (Đề 34, 36, 42):</b> Giảm căng thẳng, lưu giữ kỷ niệm, hiểu rõ bản thân hơn.</li></ul>`
+      },
+      { id:39, w:10, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Final Review", dur:"100 phút",
+        t:"Buổi 39: Tổng rà soát Checklist chống mất điểm", src:"17-on-tap.pptx",
+        tasks:[
+          {id:"39a", l:"Chặng 1 (50'): Rà soát 5 lỗi ngữ pháp chết người khi viết & quy tắc cấm ký tên thật", d:"Dùng dấu chấm/liên từ thay vì dấu phẩy nối 2 câu"},
+          {id:"39b", l:"Chặng 2 (50'): Đọc nhẩm lại toàn bộ 1 khung Thư + 5 khung Luận + Khung Speaking 1-2-3", d:"Thuộc làu 100%"}
+        ], q:"w1",
+        html:`<h3>5 Lỗi ngữ pháp cần soát 5 phút cuối</h3><ol><li>Thiếu Chủ ngữ hoặc Động từ (S + V).</li><li>Chia sai động từ theo chủ ngữ số ít/nhiều.</li><li>Dùng dấu phẩy nối 2 câu độc lập (Comma Splice).</li><li>Chia động từ sau Modal Verbs (<i>can/should/must + V nguyên thể</i>).</li><li>Sau giới từ (<i>about, in, on, for, by</i>) phải dùng <b>V-ing</b>.</li></ol>`
+      },
+      { id:40, w:10, p:"Giai đoạn 4: Về đích – Luyện đề Full & Đề tủ", sk:"Exam Readiness", dur:"90 phút",
+        t:"Buổi 40: Thi thử tổng duyệt & Chuẩn bị ngày đi thi", src:"Toàn bộ giáo trình VSTEP B1",
+        tasks:[
+          {id:"40a", l:"Chặng 1 (50'): Làm bài Quiz tổng hợp 10 câu cuối cùng", d:"Củng cố sự tự tin"},
+          {id:"40b", l:"Chặng 2 (40'): Nói nhẩm trọn 12 phút Speaking & chuẩn bị CCCD bản gốc đi thi", d:"Có mặt trước giờ thi 30 phút, test mic kỹ"}
+        ], q:"m",
+        html:`<h3>Bí kíp phòng thi máy tính</h3><ul><li>Đeo tai nghe và thu âm thử thật to trước khi bấm bắt đầu.</li><li><b>Reading:</b> Không bỏ trống câu nào. <b>Writing:</b> Task 1 ~140 từ, Task 2 ~270 từ.</li><li><b>Speaking Part 3:</b> Chờ hết 60s chuẩn bị và hiện báo thu âm mới bắt đầu nói.</li></ul>`
+      }
+    ];
+
+    // KHO FLASHCARD TỪ VỰNG & MẪU CÂU B1
+    const CARDS = [
+      {id:"c1", cat:"Sức khỏe", f:"Balanced diet", s:"(n. phr)", b:"Chế độ ăn cân bằng", ex:"Following a balanced diet helps strengthen the immune system."},
+      {id:"c2", cat:"Sức khỏe", f:"Immune system", s:"(n. phr)", b:"Hệ miễn dịch", ex:"Vitamins and minerals boost our immune system."},
+      {id:"c3", cat:"Sức khỏe", f:"Cardiovascular health", s:"(n. phr)", b:"Sức khỏe tim mạch", ex:"Regular exercise improves cardiovascular health."},
+      {id:"c4", cat:"Sức khỏe", f:"Mental well-being", s:"(n. phr)", b:"Sức khỏe tinh thần", ex:"Jogging reduces stress and enhances mental well-being."},
+      {id:"c5", cat:"Sức khỏe", f:"Secondhand smoke", s:"(n. phr)", b:"Khói thuốc thụ động", ex:"Secondhand smoke causes lung diseases for non-smokers."},
+      {id:"c6", cat:"Công việc", f:"Work-life balance", s:"(n. phr)", b:"Cân bằng công việc & cuộc sống", ex:"Remote work improves work-life balance."},
+      {id:"c7", cat:"Công việc", f:"Burnout", s:"(n)", b:"Kiệt sức do làm việc quá tải", ex:"Overworking without rest often leads to burnout."},
+      {id:"c8", cat:"Công việc", f:"Job satisfaction", s:"(n. phr)", b:"Sự hài lòng trong công việc", ex:"A friendly environment increases job satisfaction."},
+      {id:"c9", cat:"Công việc", f:"Automation", s:"(n)", b:"Tự động hóa", ex:"Automation increases productivity but replaces manual labor."},
+      {id:"c10", cat:"Giáo dục & Tech", f:"Academic performance", s:"(n. phr)", b:"Thành tích học tập", ex:"Parental support improves children's academic performance."},
+      {id:"c11", cat:"Giáo dục & Tech", f:"Face-to-face interaction", s:"(n. phr)", b:"Tương tác trực tiếp", ex:"Excessive screen time reduces face-to-face interaction."},
+      {id:"c12", cat:"Giáo dục & Tech", f:"Self-discipline", s:"(n)",
